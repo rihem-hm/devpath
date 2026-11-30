@@ -1,0 +1,145 @@
+<div class="quiz-page">
+
+  <header class="quiz-header">
+    <div>
+      <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+      <h1>Knowledge Quizzes</h1>
+      <p>Practice what you have learned and track your results.</p>
+    </div>
+    <a routerLink="/" class="back-link">← Dashboard</a>
+  </header>
+
+  <section class="categories">
+    <h2>Choose a Category</h2>
+
+    <div class="category-list">
+      @for (category of categories; track category) {
+        <button
+          [class.selected]="selectedCategory === category"
+          (click)="changeCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (!quizFinished && currentQuizQuestion) {
+    <section class="quiz-card">
+
+      <div class="quiz-top">
+        <span>Question {{ currentQuestion + 1 }} of {{ totalQuestions }}</span>
+        <span>{{ score }} correct answers</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+
+      <span class="question-category">{{ currentQuizQuestion.category }}</span>
+
+      <h2>{{ currentQuizQuestion.question }}</h2>
+
+      <div class="answers-list">
+        @for (option of currentQuizQuestion.options; track option; let i = $index) {
+          <button
+            class="answer-option"
+            [class.selected]="selectedAnswer === i"
+            [class.correct]="answerChecked && i === currentQuizQuestion.correctAnswer"
+            [class.incorrect]="answerChecked && selectedAnswer === i && selectedAnswer !== currentQuizQuestion.correctAnswer"
+            [disabled]="answerChecked"
+            (click)="selectAnswer(i)"
+          >
+            <span class="option-letter">
+              {{ ['A', 'B', 'C', 'D'][i] }}
+            </span>
+            <span>{{ option }}</span>
+
+            @if (answerChecked && i === currentQuizQuestion.correctAnswer) {
+              <span class="answer-mark">✓</span>
+            }
+
+            @if (answerChecked && selectedAnswer === i && selectedAnswer !== currentQuizQuestion.correctAnswer) {
+              <span class="answer-mark">✕</span>
+            }
+          </button>
+        }
+      </div>
+
+      @if (answerChecked) {
+        <div class="explanation">
+          @if (selectedAnswer === currentQuizQuestion.correctAnswer) {
+            <strong>Correct answer!</strong>
+          } @else {
+            <strong>Not quite!</strong>
+          }
+          <p>{{ currentQuizQuestion.explanation }}</p>
+        </div>
+      }
+
+      <div class="quiz-actions">
+        @if (!answerChecked) {
+          <button
+            class="primary-btn"
+            [disabled]="selectedAnswer === -1"
+            (click)="checkAnswer()"
+          >
+            Check Answer
+          </button>
+        } @else {
+          <button class="primary-btn" (click)="nextQuestion()">
+            @if (currentQuestion === totalQuestions - 1) {
+              Finish Quiz
+            } @else {
+              Next Question →
+            }
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+  @if (quizFinished) {
+    <section class="result-card">
+      <div class="result-icon">
+        @if (percentage >= 70) {
+          🏆
+        } @else {
+          📚
+        }
+      </div>
+
+      <span class="eyebrow">QUIZ COMPLETED</span>
+      <h2>{{ resultMessage }}</h2>
+      <div class="score-circle">
+        <strong>{{ percentage }}%</strong>
+        <span>Your Score</span>
+      </div>
+
+      <div class="result-stats">
+        <div>
+          <strong>{{ score }}</strong>
+          <span>Correct Answers</span>
+        </div>
+        <div>
+          <strong>{{ totalQuestions - score }}</strong>
+          <span>Wrong Answers</span>
+        </div>
+        <div>
+          <strong>{{ totalQuestions }}</strong>
+          <span>Total Questions</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="primary-btn" (click)="restartQuiz()">
+          Try Again
+        </button>
+        <a routerLink="/achievements" class="secondary-btn">
+          View Achievements
+        </a>
+      </div>
+    </section>
+  }
+
+</div>

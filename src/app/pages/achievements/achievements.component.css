@@ -1,0 +1,219 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.achievements-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f7f7fc;
+  color: #292743;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #8b78df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.page-header p {
+  color: #85839a;
+}
+
+.back-link {
+  color: #7966d9;
+  font-weight: 700;
+}
+
+.achievement-overview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #51458c, #8d79d9);
+  color: white;
+}
+
+.overview-icon {
+  font-size: 42px;
+}
+
+.overview-info {
+  flex: 1;
+}
+
+.overview-info h2 {
+  margin: 0 0 7px;
+  font-size: 19px;
+}
+
+.overview-info p {
+  color: #e1dcff;
+  font-size: 12px;
+}
+
+.achievement-overview > strong {
+  font-size: 25px;
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 20px;
+  background: #eeecf5;
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.achievement-overview .progress-track {
+  background: #7163a8;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #9a85f0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 18px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+}
+
+.section-heading span {
+  color: #85839a;
+  font-size: 12px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.achievement-card {
+  padding: 23px;
+  background: white;
+  border: 1px solid #eceaf4;
+  border-radius: 16px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.achievement-card.unlocked {
+  opacity: 1;
+  border-color: #d8cef9;
+}
+
+.achievement-icon {
+  font-size: 40px;
+  margin-bottom: 13px;
+}
+
+.achievement-status {
+  color: #9b96ae;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.achievement-card.unlocked .achievement-status {
+  color: #4b9a6b;
+}
+
+.achievement-card h3 {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.achievement-card p {
+  color: #85839a;
+  font-size: 12px;
+  min-height: 34px;
+}
+
+.achievement-card .progress-track {
+  margin-top: 20px;
+}
+
+.achievement-card small {
+  display: block;
+  margin-top: 8px;
+  color: #85839a;
+  font-size: 10px;
+}
+
+.achievement-footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #9692a8;
+  font-size: 12px;
+}
+
+body.dark-mode .achievements-page {
+  background: #151525;
+  color: #f1f1f8;
+}
+
+body.dark-mode .achievement-card {
+  background: #24243a;
+  border-color: #383750;
+}
+
+body.dark-mode .achievement-card h3 {
+  color: #f1f1f8;
+}
+
+@media (max-width: 900px) {
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .achievements-page {
+    padding: 22px 15px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-overview {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .overview-info {
+    min-width: 65%;
+  }
+}

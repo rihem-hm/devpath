@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: #f7f7fc;
+  color: #292743;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+body.dark-mode {
+  background: #151525;
+  color: #f1f1f8;
+}
+
+body.dark-mode .app,
+body.dark-mode .main-content,
+body.dark-mode .dashboard-page,
+body.dark-mode .courses-page,
+body.dark-mode .learning-page,
+body.dark-mode .quiz-page,
+body.dark-mode .profile-page,
+body.dark-mode .settings-page,
+body.dark-mode .achievements-page,
+body.dark-mode .details-page {
+  background: #151525 !important;
+  color: #f1f1f8 !important;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .course-card,
+body.dark-mode .settings-section,
+body.dark-mode .question-card,
+body.dark-mode .result-card,
+body.dark-mode .lesson-card,
+body.dark-mode .achievement-card,
+body.dark-mode .profile-card,
+body.dark-mode .learning-card {
+  background: #24243a !important;
+  border-color: #383750 !important;
+  color: #f1f1f8 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode label,
+body.dark-mode strong {
+  color: #f1f1f8;
+}
+
+body.dark-mode p,
+body.dark-mode small,
+body.dark-mode .description {
+  color: #b8b7ca;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #1c1c30;
+  color: #f1f1f8;
+  border-color: #44415f;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #9997b1;
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+}
+/* ===== DASHBOARD DARK MODE FIX ===== */
+
+body.dark-mode .dashboard-course-card {
+  background: #24243a !important;
+  border: 1px solid #383750 !important;
+  color: #f1f1f8 !important;
+}
+
+body.dark-mode .dashboard-course-card h3,
+body.dark-mode .dashboard-course-card h4,
+body.dark-mode .dashboard-course-card strong {
+  color: #f1f1f8 !important;
+}
+
+body.dark-mode .dashboard-course-card p,
+body.dark-mode .dashboard-course-card span {
+  color: #b8b7ca !important;
+}
+
+body.dark-mode .empty-dashboard {
+  background: #24243a !important;
+  border-color: #383750 !important;
+  color: #f1f1f8 !important;
+}

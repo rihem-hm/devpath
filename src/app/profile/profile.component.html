@@ -1,0 +1,101 @@
+<div class="profile-page">
+
+  <header class="profile-header">
+    <div>
+      <span class="eyebrow">YOUR ACCOUNT</span>
+      <h1>My Profile</h1>
+      <p>Manage your personal information and learning statistics.</p>
+    </div>
+    <a routerLink="/" class="back-link">← Dashboard</a>
+  </header>
+
+  <section class="profile-card">
+    <div class="profile-top">
+      <div class="avatar">{{ initial }}</div>
+
+      <div class="profile-identity">
+        <h2>{{ name }}</h2>
+        <p>{{ email || 'Add your email address' }}</p>
+        <span>DevPath Student</span>
+      </div>
+
+      @if (!isEditing) {
+        <button class="edit-btn" (click)="startEditing()">✎ Edit Profile</button>
+      }
+    </div>
+
+    @if (isEditing) {
+      <form class="profile-form" (ngSubmit)="saveProfile()">
+        <label for="profileName">Full Name</label>
+        <input
+          id="profileName"
+          name="name"
+          [(ngModel)]="name"
+          required
+        />
+
+        <label for="profileEmail">Email Address</label>
+        <input
+          id="profileEmail"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          required
+        />
+
+        <label for="profileBio">Bio</label>
+        <textarea
+          id="profileBio"
+          name="bio"
+          rows="3"
+          [(ngModel)]="bio"
+        ></textarea>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="cancelEditing()">
+            Cancel
+          </button>
+          <button type="submit" class="save-btn">Save Changes</button>
+        </div>
+      </form>
+    } @else {
+      <div class="bio-section">
+        <h3>About Me</h3>
+        <p>{{ bio }}</p>
+      </div>
+    }
+  </section>
+
+  <section class="profile-stats">
+    <article class="profile-stat">
+      <span>📚</span>
+      <strong>{{ totalCourses }}</strong>
+      <p>Enrolled Courses</p>
+    </article>
+
+    <article class="profile-stat">
+      <span>✓</span>
+      <strong>{{ completedLessons }}</strong>
+      <p>Completed Lessons</p>
+    </article>
+
+    <article class="profile-stat">
+      <span>✏️</span>
+      <strong>{{ quizzesCompleted }}</strong>
+      <p>Quizzes Completed</p>
+    </article>
+
+    <article class="profile-stat">
+      <span>🏆</span>
+      <strong>{{ bestScore }}%</strong>
+      <p>Best Quiz Score</p>
+    </article>
+  </section>
+
+  <section class="profile-links">
+    <a routerLink="/my-learning">My Learning →</a>
+    <a routerLink="/achievements">My Achievements →</a>
+    <a routerLink="/settings">Account Settings →</a>
+  </section>
+
+</div>

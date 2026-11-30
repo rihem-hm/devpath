@@ -1,0 +1,78 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="logo">DevPath</div>
+
+    <h1>Créer un compte</h1>
+    <p class="subtitle">Rejoignez notre plateforme d'apprentissage</p>
+
+    <form #registerForm="ngForm" (ngSubmit)="register()">
+
+      <label>Nom complet</label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Votre nom complet"
+        required
+        #nameInput="ngModel"
+      />
+      <small *ngIf="nameInput.invalid && nameInput.touched">
+        Le nom est obligatoire.
+      </small>
+
+      <label>Adresse email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="exemple@email.com"
+        required
+        email
+        #emailInput="ngModel"
+      />
+      <small *ngIf="emailInput.invalid && emailInput.touched">
+        Veuillez saisir une adresse email valide.
+      </small>
+
+      <label>Mot de passe</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Minimum 6 caractères"
+        required
+        minlength="6"
+        #passwordInput="ngModel"
+      />
+      <small *ngIf="passwordInput.invalid && passwordInput.touched">
+        Le mot de passe doit contenir au moins 6 caractères.
+      </small>
+
+      <label>Confirmer le mot de passe</label>
+      <input
+        type="password"
+        name="confirmPassword"
+        [(ngModel)]="confirmPassword"
+        placeholder="Confirmer votre mot de passe"
+        required
+        #confirmInput="ngModel"
+      />
+      <small *ngIf="confirmInput.invalid && confirmInput.touched">
+        Veuillez confirmer votre mot de passe.
+      </small>
+
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="registerForm.invalid">
+        Créer mon compte
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Vous avez déjà un compte ?
+      <a routerLink="/login">Se connecter</a>
+    </p>
+  </div>
+</div>

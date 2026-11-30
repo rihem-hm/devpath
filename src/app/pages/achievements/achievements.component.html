@@ -1,0 +1,63 @@
+<div class="achievements-page">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">YOUR SUCCESS</span>
+      <h1>Achievements</h1>
+      <p>Celebrate your learning milestones.</p>
+    </div>
+    <a routerLink="/" class="back-link">← Dashboard</a>
+  </header>
+
+  <section class="achievement-overview">
+    <div class="overview-icon">🏆</div>
+    <div class="overview-info">
+      <h2>{{ unlockedCount }} / {{ totalAchievements }} Achievements Unlocked</h2>
+      <p>Keep learning to unlock more rewards.</p>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="achievementProgress"></div>
+      </div>
+    </div>
+    <strong>{{ achievementProgress }}%</strong>
+  </section>
+
+  <div class="section-heading">
+    <h2>Your Badges</h2>
+    <span>{{ unlockedCount }} unlocked</span>
+  </div>
+
+  <section class="achievements-grid">
+    @for (achievement of achievements; track achievement.title) {
+      <article class="achievement-card" [class.unlocked]="achievement.unlocked">
+        <div class="achievement-icon">
+          {{ achievement.icon }}
+        </div>
+
+        <span class="achievement-status">
+          @if (achievement.unlocked) {
+            UNLOCKED ✓
+          } @else {
+            LOCKED
+          }
+        </span>
+
+        <h3>{{ achievement.title }}</h3>
+        <p>{{ achievement.description }}</p>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="achievement.progress"
+          ></div>
+        </div>
+
+        <small>{{ achievement.progress }}% completed</small>
+      </article>
+    }
+  </section>
+
+  <footer class="achievement-footer">
+    Every small step is progress. Keep going!
+  </footer>
+
+</div>

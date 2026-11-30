@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.settings-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f7f7fc;
+  color: #292743;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: #8b78df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.settings-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.settings-header p {
+  color: #85839a;
+}
+
+.back-link {
+  color: #7966d9;
+  font-weight: 700;
+}
+
+.settings-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 850px;
+  padding: 23px;
+  margin-bottom: 15px;
+  border: 1px solid #eceaf4;
+  border-radius: 15px;
+  background: white;
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #f0edff;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.setting-content {
+  flex: 1;
+}
+
+.setting-content h2 {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.setting-content p {
+  margin: 0;
+  color: #85839a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: #d8d5e3;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background: #7966d9;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+.reset-btn {
+  border: 1px solid #edcaca;
+  border-radius: 9px;
+  background: #fff2f2;
+  color: #bd5555;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settings-note {
+  max-width: 850px;
+  color: #9692a8;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+body.dark-mode .settings-page {
+  background: #151525;
+  color: #f1f1f8;
+}
+
+body.dark-mode .settings-section {
+  background: #24243a;
+  border-color: #383750;
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 22px 15px;
+  }
+
+  .settings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-section {
+    padding: 17px;
+    gap: 12px;
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .setting-content h2 {
+    font-size: 13px;
+  }
+
+  .setting-content p {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,103 @@
+<div class="learning-page">
+
+  <header class="learning-header">
+    <div>
+      <span class="eyebrow">YOUR PERSONAL SPACE</span>
+      <h1>My Learning</h1>
+      <p>Continue your courses and track your progress.</p>
+    </div>
+
+    <a routerLink="/" class="back-link">← Dashboard</a>
+  </header>
+
+  <section class="learning-stats">
+    <article class="stat-card">
+      <span>📚</span>
+      <div>
+        <strong>{{ totalCourses }}</strong>
+        <p>Enrolled Courses</p>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <span>✓</span>
+      <div>
+        <strong>{{ completedCourses }}</strong>
+        <p>Completed Courses</p>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <span>🎯</span>
+      <div>
+        <strong>{{ totalCompletedLessons }}</strong>
+        <p>Completed Lessons</p>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <span>📈</span>
+      <div>
+        <strong>{{ overallProgress }}%</strong>
+        <p>Overall Progress</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-heading">
+    <div>
+      <h2>My Courses</h2>
+      <p>Courses you have enrolled in.</p>
+    </div>
+
+    <a routerLink="/courses">Explore Courses →</a>
+  </div>
+
+  @if (enrolledCourses.length > 0) {
+    <section class="learning-grid">
+      @for (course of enrolledCourses; track course.id) {
+        <article class="learning-card">
+          <div class="learning-card-top">
+            <div class="course-icon" [style.background]="course.color + '20'">
+              {{ course.icon }}
+            </div>
+
+            <span class="progress-label">{{ course.progress }}%</span>
+          </div>
+
+          <span class="category">{{ course.category }}</span>
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description }}</p>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [style.width.%]="course.progress"
+            ></div>
+          </div>
+
+          <div class="progress-info">
+            <span>{{ course.completedLessons }} / {{ course.lessons }} lessons</span>
+            <span>{{ course.level }}</span>
+          </div>
+
+          <a [routerLink]="['/courses', course.id]" class="continue-btn">
+            @if (course.progress === 100) {
+              Review Course →
+            } @else {
+              Continue Learning →
+            }
+          </a>
+        </article>
+      }
+    </section>
+  } @else {
+    <div class="empty-learning">
+      <span>📖</span>
+      <h2>No courses yet</h2>
+      <p>You haven't enrolled in any courses. Start learning today!</p>
+      <a routerLink="/courses">Explore Courses</a>
+    </div>
+  }
+
+</div>

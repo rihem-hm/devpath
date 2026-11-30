@@ -1,0 +1,67 @@
+<div class="settings-page">
+
+  <header class="settings-header">
+    <div>
+      <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+      <h1>Settings</h1>
+      <p>Manage your DevPath application preferences.</p>
+    </div>
+    <a routerLink="/" class="back-link">← Dashboard</a>
+  </header>
+
+  <section class="settings-section">
+    <div class="section-icon">🔔</div>
+
+    <div class="setting-content">
+      <h2>Notifications</h2>
+      <p>Receive notifications about your learning progress.</p>
+    </div>
+
+    <label class="switch">
+      <input
+        type="checkbox"
+        name="notifications"
+        [(ngModel)]="notifications"
+        (change)="saveSettings()"
+      />
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <section class="settings-section">
+    <div class="section-icon">🌙</div>
+
+    <div class="setting-content">
+      <h2>Dark Mode</h2>
+      <p>Switch between light and dark appearance.</p>
+    </div>
+
+    <label class="switch">
+      <input
+        type="checkbox"
+        name="darkMode"
+        [(ngModel)]="darkMode"
+        (change)="saveSettings()"
+      />
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <section class="settings-section reset-section">
+    <div class="section-icon">↺</div>
+
+    <div class="setting-content">
+      <h2>Reset Settings</h2>
+      <p>Restore all preferences to their default values.</p>
+    </div>
+
+    <button class="reset-btn" (click)="resetSettings()">
+      Reset
+    </button>
+  </section>
+
+  <p class="settings-note">
+    Your preferences are saved automatically on this device.
+  </p>
+
+</div>

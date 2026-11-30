@@ -1,0 +1,208 @@
+<div class="app">
+
+  <aside class="sidebar">
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">D</span>
+      <span>DevPath</span>
+    </a>
+
+    <div class="sidebar-label">MENU</div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+        <span>▦</span> Dashboard
+      </a>
+
+      <a routerLink="/courses" routerLinkActive="active">
+        <span>📚</span> Courses
+      </a>
+
+      <a routerLink="/my-learning" routerLinkActive="active">
+        <span>🎓</span> My Learning
+      </a>
+
+      <a routerLink="/quiz" routerLinkActive="active">
+        <span>✏️</span> Quizzes
+      </a>
+
+      <a routerLink="/achievements" routerLinkActive="active">
+        <span>🏆</span> Achievements
+      </a>
+    </nav>
+
+    <div class="sidebar-label">ACCOUNT</div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/profile" routerLinkActive="active">
+        <span>👤</span> My Profile
+      </a>
+
+      <a routerLink="/settings" routerLinkActive="active">
+        <span>⚙️</span> Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-help">
+        <span>💡</span>
+        <strong>Keep learning!</strong>
+        <small>Every lesson takes you closer to your goals.</small>
+      </div>
+
+      <button class="logout-btn" type="button" (click)="logout()">
+        ↪ Log out
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <span class="welcome-label">WELCOME BACK</span>
+        <h1>Dashboard</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <a routerLink="/profile" class="user-avatar">
+          {{ currentUser?.name?.charAt(0)?.toUpperCase() || 'U' }}
+        </a>
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          (click)="toggleMenu()">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    @if (menuOpen) {
+      <nav class="mobile-menu">
+        <a routerLink="/courses">Courses</a>
+        <a routerLink="/my-learning">My Learning</a>
+        <a routerLink="/quiz">Quizzes</a>
+        <a routerLink="/achievements">Achievements</a>
+        <a routerLink="/profile">Profile</a>
+        <a routerLink="/settings">Settings</a>
+        <button type="button" (click)="logout()">Log out</button>
+      </nav>
+    }
+
+    <section class="welcome-card">
+      <div>
+        <span>YOUR LEARNING SPACE</span>
+        <h2>Learn something new today!</h2>
+        <p>Build your skills, complete lessons and achieve your goals.</p>
+        <a routerLink="/courses">Explore Courses →</a>
+      </div>
+
+      <div class="welcome-illustration">🚀</div>
+    </section>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-icon purple">📚</div>
+        <div>
+          <span>Available Courses</span>
+          <h2>{{ totalAvailableCourses }}</h2>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div>
+          <span>Completed Lessons</span>
+          <h2>{{ completedLessons }}</h2>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon orange">📈</div>
+        <div>
+          <span>Learning Progress</span>
+          <h2>{{ learningProgress }}%</h2>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon blue">✏️</div>
+        <div>
+          <span>Quizzes Completed</span>
+          <h2>{{ quizzesCompleted }}</h2>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="dashboard-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Continue Learning</h2>
+          <p>Pick up where you left off.</p>
+        </div>
+
+        <a routerLink="/my-learning">View All →</a>
+      </div>
+
+      @if (recentCourses.length > 0) {
+
+        <div class="dashboard-courses">
+
+          @for (course of recentCourses; track course.id) {
+
+            <article class="dashboard-course-card">
+
+              <div class="course-card-top">
+                <div
+                  class="course-icon"
+                  [style.background]="course.color + '20'">
+                  {{ course.icon }}
+                </div>
+
+                <span>
+                  {{ coursesService.getProgressPercentage(course.id) }}%
+                </span>
+              </div>
+
+              <h3>{{ course.title }}</h3>
+              <p>{{ course.category }}</p>
+
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  [style.width.%]="coursesService.getProgressPercentage(course.id)">
+                </div>
+              </div>
+
+              <a [routerLink]="['/courses', course.id]">
+                Continue Learning →
+              </a>
+
+            </article>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <div class="empty-dashboard">
+          <span>📖</span>
+          <h3>Start your learning journey</h3>
+          <p>You haven't enrolled in any courses yet.</p>
+          <a routerLink="/courses">Browse Courses</a>
+        </div>
+
+      }
+
+    </section>
+
+    <footer class="dashboard-footer">
+      © 2026 DevPath. Keep learning, keep growing.
+    </footer>
+
+  </main>
+</div>

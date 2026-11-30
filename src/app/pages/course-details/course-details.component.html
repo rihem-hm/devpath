@@ -1,0 +1,111 @@
+<div class="details-page">
+
+  @if (course) {
+    <header class="details-header">
+      <a routerLink="/courses" class="back-link">← Back to Courses</a>
+
+      <div class="course-heading">
+        <div class="course-icon" [style.background]="course.color + '20'">
+          {{ course.icon }}
+        </div>
+
+        <div>
+          <span class="category">{{ course.category }}</span>
+          <h1>{{ course.title }}</h1>
+          <p>{{ course.description }}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-heading">
+        <div>
+          <h2>Your Learning Progress</h2>
+          <p>{{ completedCount }} of {{ course.lessons }} lessons completed</p>
+        </div>
+        <strong>{{ progress }}%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+    </section>
+
+    @if (!isEnrolled) {
+      <div class="enroll-notice">
+        <div>
+          <h3>Start learning today!</h3>
+          <p>Enroll in this course to track your progress.</p>
+        </div>
+        <button (click)="enroll()">Enroll Now</button>
+      </div>
+    }
+
+    <div class="details-layout">
+      <section class="lessons-section">
+        <h2>Course Curriculum</h2>
+        <p class="section-description">Complete each lesson to improve your progress.</p>
+
+        @for (lesson of lessons; track lesson.title; let i = $index) {
+          <article
+            class="lesson-card"
+            [class.completed]="completedLessons[i]"
+            [class.active]="selectedLesson === i"
+          >
+            <button class="lesson-main" (click)="openLesson(i)">
+              <span class="lesson-number">
+                @if (completedLessons[i]) {
+                  ✓
+                } @else {
+                  {{ i + 1 }}
+                }
+              </span>
+
+              <span class="lesson-info">
+                <strong>{{ lesson.title }}</strong>
+                <small>{{ lesson.description }}</small>
+              </span>
+
+              <span class="lesson-status">
+                {{ completedLessons[i] ? 'Completed' : 'Open lesson' }}
+              </span>
+            </button>
+
+            @if (selectedLesson === i) {
+              <div class="lesson-content">
+                <p>{{ lesson.content }}</p>
+
+                @if (!completedLessons[i]) {
+                  <button
+                    class="complete-btn"
+                    [disabled]="!isEnrolled"
+                    (click)="markCompleted(i)"
+                  >
+                    Mark as Completed ✓
+                  </button>
+                } @else {
+                  <span class="completed-label">Lesson completed ✓</span>
+                }
+              </div>
+            }
+          </article>
+        }
+      </section>
+
+      <aside class="course-sidebar">
+        <h3>Course Information</h3>
+        <div><span>Level</span><strong>{{ course.level }}</strong></div>
+        <div><span>Duration</span><strong>{{ course.duration }}</strong></div>
+        <div><span>Lessons</span><strong>{{ course.lessons }}</strong></div>
+        <div><span>Students</span><strong>{{ course.students }}</strong></div>
+      </aside>
+    </div>
+  } @else {
+    <div class="not-found">
+      <h2>Course not found</h2>
+      <p>The course you're looking for does not exist.</p>
+      <a routerLink="/courses">Return to Courses</a>
+    </div>
+  }
+
+</div>

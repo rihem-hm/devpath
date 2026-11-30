@@ -1,0 +1,91 @@
+<div class="auth-page">
+  <div class="auth-background-shape shape-one"></div>
+  <div class="auth-background-shape shape-two"></div>
+
+  <div class="auth-card">
+
+    <div class="auth-brand">
+      <div class="logo-icon">D</div>
+      <span>DevPath</span>
+    </div>
+
+    <div class="auth-heading">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Bienvenue !</h1>
+      <p class="subtitle">
+        Connectez-vous à votre compte pour continuer votre apprentissage.
+      </p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="exemple@email.com"
+          autocomplete="email"
+          required
+          email
+          #emailInput="ngModel"
+        />
+
+        <small *ngIf="emailInput.invalid && emailInput.touched">
+          Veuillez saisir une adresse email valide.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Votre mot de passe"
+          autocomplete="current-password"
+          required
+          #passwordInput="ngModel"
+        />
+
+        <small *ngIf="passwordInput.invalid && passwordInput.touched">
+          Le mot de passe est obligatoire.
+        </small>
+      </div>
+
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+      >
+        Se connecter
+        <span class="button-arrow">→</span>
+      </button>
+
+    </form>
+
+    <div class="auth-divider">
+      <span></span>
+      <p>OU</p>
+      <span></span>
+    </div>
+
+    <p class="switch-link">
+      Vous n'avez pas encore de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </p>
+
+    <p class="auth-footer">
+      © 2026 DevPath. Tous droits réservés.
+    </p>
+
+  </div>
+</div>

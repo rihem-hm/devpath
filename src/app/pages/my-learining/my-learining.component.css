@@ -1,0 +1,410 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== MAIN PAGE ===== */
+
+.learning-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f7f7fc;
+  color: #292743;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ===== HEADER ===== */
+
+.learning-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #8b78df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.learning-header h1 {
+  margin: 9px 0;
+  font-size: 32px;
+}
+
+.learning-header p,
+.section-heading p {
+  color: #85839a;
+}
+
+.back-link,
+.section-heading a {
+  color: #7966d9;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.back-link:hover,
+.section-heading a:hover {
+  color: #5542b5;
+}
+
+/* ===== STATISTICS ===== */
+
+.learning-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #eceaf4;
+  border-radius: 16px;
+  transition: 0.25s;
+}
+
+.stat-card > span {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #f0edff;
+  color: #7966d9;
+  font-size: 22px;
+}
+
+.stat-card strong {
+  font-size: 25px;
+  color: #292743;
+}
+
+.stat-card p {
+  margin: 5px 0 0;
+  color: #85839a;
+  font-size: 12px;
+}
+
+/* ===== SECTION HEADING ===== */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+/* ===== LEARNING CARDS ===== */
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.learning-card {
+  min-width: 0;
+  padding: 23px;
+  background: white;
+  border: 1px solid #eceaf4;
+  border-radius: 17px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.learning-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.course-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 26px;
+}
+
+.progress-label {
+  color: #7966d9;
+  font-weight: 800;
+}
+
+.category {
+  color: #8b78df;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.learning-card h3 {
+  font-size: 18px;
+  margin: 9px 0;
+  color: #292743;
+}
+
+.learning-card > p {
+  color: #85839a;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+/* ===== PROGRESS ===== */
+
+.progress-track {
+  height: 8px;
+  border-radius: 20px;
+  background: #eeecf5;
+  overflow: hidden;
+  margin-top: 22px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #7966d9, #b39dfb);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #85839a;
+  font-size: 11px;
+  margin: 10px 0 20px;
+}
+
+/* ===== BUTTONS ===== */
+
+.continue-btn {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: #7966d9;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.continue-btn:hover {
+  background: #6250c2;
+}
+
+/* ===== EMPTY STATE ===== */
+
+.empty-learning {
+  text-align: center;
+  background: white;
+  border-radius: 18px;
+  padding: 65px 20px;
+}
+
+.empty-learning > span {
+  font-size: 45px;
+}
+
+.empty-learning h2 {
+  color: #292743;
+}
+
+.empty-learning p {
+  color: #85839a;
+}
+
+.empty-learning a {
+  display: inline-block;
+  margin-top: 10px;
+  background: #7966d9;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+:host-context(body.dark-mode) .learning-page {
+  background: #151525;
+  color: #f5f3ff;
+}
+
+/* Cards */
+
+:host-context(body.dark-mode) .stat-card,
+:host-context(body.dark-mode) .learning-card,
+:host-context(body.dark-mode) .empty-learning {
+  background: #222238;
+  border: 1px solid #383750;
+  color: #f5f3ff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Titles and numbers */
+
+:host-context(body.dark-mode) .learning-header h1,
+:host-context(body.dark-mode) .section-heading h2,
+:host-context(body.dark-mode) .learning-card h3,
+:host-context(body.dark-mode) .empty-learning h2,
+:host-context(body.dark-mode) .stat-card strong {
+  color: #ffffff;
+}
+
+/* Descriptions */
+
+:host-context(body.dark-mode) .learning-header p,
+:host-context(body.dark-mode) .section-heading p,
+:host-context(body.dark-mode) .learning-card > p,
+:host-context(body.dark-mode) .stat-card p,
+:host-context(body.dark-mode) .progress-info,
+:host-context(body.dark-mode) .empty-learning p {
+  color: #c5c2d8;
+}
+
+/* Purple labels */
+
+:host-context(body.dark-mode) .eyebrow,
+:host-context(body.dark-mode) .category,
+:host-context(body.dark-mode) .progress-label,
+:host-context(body.dark-mode) .back-link,
+:host-context(body.dark-mode) .section-heading a {
+  color: #b9aaff;
+}
+
+/* Icons */
+
+:host-context(body.dark-mode) .stat-card > span {
+  background: #383452;
+  color: #c7baff;
+}
+
+/* Progress bar */
+
+:host-context(body.dark-mode) .progress-track {
+  background: #3b3952;
+}
+
+:host-context(body.dark-mode) .progress-fill {
+  background: linear-gradient(90deg, #917ce8, #c1aaff);
+}
+
+/* Buttons */
+
+:host-context(body.dark-mode) .continue-btn,
+:host-context(body.dark-mode) .empty-learning a {
+  background: #7966d9;
+  color: #ffffff;
+}
+
+:host-context(body.dark-mode) .continue-btn:hover,
+:host-context(body.dark-mode) .empty-learning a:hover {
+  background: #927fe9;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+  .learning-page {
+    padding: 30px 25px;
+  }
+
+  .learning-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .learning-page {
+    padding: 22px 15px;
+  }
+
+  .learning-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .learning-header h1 {
+    font-size: 26px;
+  }
+
+  .learning-stats,
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+
+  .learning-card {
+    padding: 19px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .learning-page {
+    padding: 18px 12px;
+  }
+
+  .learning-header h1 {
+    font-size: 23px;
+  }
+
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  .learning-card h3 {
+    font-size: 16px;
+  }
+}
