@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CoursesService } from '../services/courses.service';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-profile',
@@ -22,13 +23,24 @@ export class ProfileComponent {
     bio: ''
   };
 
-  constructor(public coursesService: CoursesService) {
+  constructor(
+    public coursesService: CoursesService,
+    private authService: AuthService
+  ) {
     this.loadProfile();
   }
 
   loadProfile(): void {
-    this.name = localStorage.getItem('devpath-name') || 'Student';
-    this.email = localStorage.getItem('devpath-email') || '';
+    const currentUser = this.authService.getCurrentUser();
+
+    if (currentUser) {
+      this.name = currentUser.name;
+      this.email = currentUser.email;
+    } else {
+      this.name = localStorage.getItem('devpath-name') || 'Student';
+      this.email = localStorage.getItem('devpath-email') || '';
+    }
+
     this.bio = localStorage.getItem('devpath-bio') ||
       'DSI Student | Future Developer';
 
@@ -71,7 +83,9 @@ export class ProfileComponent {
     }
 
     return Math.max(
-      ...this.quizResults.map(result => Number(result.percentage) || 0)
+      ...this.quizResults.map(
+        result => Number(result.percentage) || 0
+      )
     );
   }
 
@@ -93,7 +107,7 @@ export class ProfileComponent {
 
   saveProfile(): void {
     this.name = this.name.trim();
-    this.email = this.email.trim();
+    this.email = this.email.trim().toLowerCase();
     this.bio = this.bio.trim();
 
     if (!this.name || !this.email) {
@@ -104,6 +118,18 @@ export class ProfileComponent {
     localStorage.setItem('devpath-name', this.name);
     localStorage.setItem('devpath-email', this.email);
     localStorage.setItem('devpath-bio', this.bio);
+
+    const currentUser = this.authService.getCurrentUser();
+
+    if (currentUser) {
+      localStorage.setItem(
+        'devpath-current-user',
+        JSON.stringify({
+          name: this.name,
+          email: this.email
+        })
+      );
+    }
 
     this.saveOriginalProfile();
     this.isEditing = false;
